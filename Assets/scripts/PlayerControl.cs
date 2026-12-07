@@ -73,13 +73,12 @@ public class playerMove : MonoBehaviour
         {
             if (contact.normal.y > 0.7f)
             {
-                isGrounded = true;
+                if (collision.gameObject.CompareTag("Ground"))
+                {
+                    isGrounded = true;
+                }
                 break;
             }
-        }
-        if (collision.gameObject.CompareTag("Ground"))
-        {
-            isGrounded = true;
         }
     }
     private void OnCollisionExit2D(Collision2D collision)
@@ -88,13 +87,12 @@ public class playerMove : MonoBehaviour
         {
             if (contact.normal.y > 0.7f)
             {
-                isGrounded = false;
+                if (collision.gameObject.CompareTag("Ground"))
+                {
+                    isGrounded = false;
+                }
                 break;
             }
-        }
-        if (collision.gameObject.CompareTag("Ground"))
-        {
-            isGrounded = false;
         }
     }
 }
