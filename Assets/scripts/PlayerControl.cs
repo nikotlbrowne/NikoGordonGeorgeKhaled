@@ -1,11 +1,14 @@
 
 
+using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.InputSystem;
 public class playerMove : MonoBehaviour
 {
     private Rigidbody2D rb;
     private SpriteRenderer sr;
+    private BoxCollider2D[] bc;
+    private BoxCollider2D bc1;
     public float moveSpeed = 5f;
     public float jumpForce = 5f;
     public bool isGrounded = false;
@@ -13,8 +16,18 @@ public class playerMove : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
+        anim = transform.GetChild(0).gameObject.GetComponent<Animator>();
         rb = GetComponent<Rigidbody2D>();
         sr = transform.GetChild(0).gameObject.GetComponent<SpriteRenderer>();
+        bc = GetComponents<BoxCollider2D>();
+        foreach (BoxCollider2D boxCollider2D in bc)
+        {
+            if (boxCollider2D.isTrigger == false)
+            {
+                bc1 = boxCollider2D;
+                break;
+            }
+        }
     }
 
     private void Jump()
@@ -38,8 +51,20 @@ public class playerMove : MonoBehaviour
         {
             moveInput.Normalize();
         }
-        if (moveInput.x < 0f) {sr.flipX = true; transform.GetChild(0).gameObject.transform.localPosition = new Vector2(-0.12f, 0f);}
-        else if (moveInput.x > 0f) {sr.flipX = false; transform.GetChild(0).gameObject.transform.localPosition = new Vector2(0.12f, 0f);}
+        if (moveInput.x < 0f) {
+            anim.SetBool("isPlaying", true);
+            sr.flipX = true; 
+            transform.GetChild(0).gameObject.transform.localPosition = new Vector2(-0.12f, 0f);
+            bc1.offset = new Vector2(-0.04f, 0f);
+        }
+        else if (moveInput.x > 0f) {
+            anim.SetBool("isPlaying", true);
+            sr.flipX = false; 
+            transform.GetChild(0).gameObject.transform.localPosition = new Vector2(0.12f, 0f);
+            bc1.offset = new Vector2(0.04f, 0f);
+        } else{
+            anim.SetBool("isPlaying", false);
+        }
         rb.linearVelocity = new Vector2(moveInput.x * moveSpeed, rb.linearVelocity.y);
     }
     private void OnCollisionStay2D(Collision2D collision)
