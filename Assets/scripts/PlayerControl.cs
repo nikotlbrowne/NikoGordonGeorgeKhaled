@@ -3,16 +3,19 @@
 using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using System.Collections.Generic;
 public class playerMove : MonoBehaviour
 {
     private Rigidbody2D rb;
     private SpriteRenderer sr;
     private BoxCollider2D[] bc;
     private BoxCollider2D bc1;
+    private BoxCollider2D bc2;
     public float moveSpeed = 5f;
     public float jumpForce = 5f;
     public bool isGrounded = false;
     private Animator anim;
+    private List<GameObject> attackableEnemies;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -20,11 +23,20 @@ public class playerMove : MonoBehaviour
         rb = GetComponent<Rigidbody2D>();
         sr = transform.GetChild(0).gameObject.GetComponent<SpriteRenderer>();
         bc = GetComponents<BoxCollider2D>();
+        attackableEnemies = new List<GameObject>();
         foreach (BoxCollider2D boxCollider2D in bc)
         {
             if (boxCollider2D.isTrigger == false)
             {
                 bc1 = boxCollider2D;
+                break;
+            }
+        }
+        foreach (BoxCollider2D boxCollider2D in bc)
+        {
+            if (boxCollider2D.isTrigger == true)
+            {
+                bc2 = boxCollider2D;
                 break;
             }
         }
@@ -38,6 +50,37 @@ public class playerMove : MonoBehaviour
             isGrounded = false;
         }
     }
+    private void Attack()
+    {
+        anim.SetTrigger("Attack");
+        if (attackableEnemies.Count == 0)
+        {
+            return;
+        }
+        foreach (GameObject enemy in attackableEnemies)
+        {
+            if (enemy != null)
+            {
+                enemy.GetComponent<Enemy>().TakeDamage(1);
+            }
+        }
+        
+    }
+    private void OnTriggerEnter2D(Collider2D collision)
+    {
+        if (collision.gameObject.CompareTag("Enemy"))
+        {
+            Debug.Log("Enemy in range");
+            attackableEnemies.Add(collision.gameObject);
+        }
+    }
+    private void OnTriggerExit2D(Collider2D collision)
+    {
+        if (collision.gameObject.CompareTag("Enemy"))
+        {
+            attackableEnemies.Remove(collision.gameObject);
+        }
+    }
 
     // Update is called once per frame
     void Update()
@@ -47,6 +90,7 @@ public class playerMove : MonoBehaviour
         //if (Keyboard.current.sKey.isPressed || Keyboard.current.downArrowKey.isPressed) {moveInput.y = -1f;}
         if (Keyboard.current.aKey.isPressed || Keyboard.current.leftArrowKey.isPressed) {moveInput.x += -1f;}
         if (Keyboard.current.dKey.isPressed || Keyboard.current.rightArrowKey.isPressed) {moveInput.x += 1f;}
+        if (Keyboard.current.shiftKey.wasPressedThisFrame) {Attack();}
         if (moveInput.magnitude > 1f)
         {
             moveInput.Normalize();
@@ -56,12 +100,14 @@ public class playerMove : MonoBehaviour
             sr.flipX = true; 
             transform.GetChild(0).gameObject.transform.localPosition = new Vector2(-0.12f, 0f);
             bc1.offset = new Vector2(-0.04f, 0f);
+            bc2.offset = new Vector2(-0.32f, 0f);
         }
         else if (moveInput.x > 0f) {
             anim.SetBool("isPlaying", true);
             sr.flipX = false; 
             transform.GetChild(0).gameObject.transform.localPosition = new Vector2(0.12f, 0f);
             bc1.offset = new Vector2(0.04f, 0f);
+            bc2.offset = new Vector2(0.32f, 0f);
         } else{
             anim.SetBool("isPlaying", false);
         }
