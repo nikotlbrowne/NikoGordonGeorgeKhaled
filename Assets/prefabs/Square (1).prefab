@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 2220379758278210925}
   - component: {fileID: 4478833418611548522}
   - component: {fileID: 3480163324700493283}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: Square (1)
   m_TagString: Ground
   m_Icon: {fileID: 0}

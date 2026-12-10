@@ -6,6 +6,7 @@ using UnityEngine.InputSystem;
 using System.Collections.Generic;
 public class playerMove : MonoBehaviour
 {
+    public float health = 3;
     private Rigidbody2D rb;
     private SpriteRenderer sr;
     private BoxCollider2D[] bc;
@@ -16,6 +17,7 @@ public class playerMove : MonoBehaviour
     public bool isGrounded = false;
     private Animator anim;
     private List<GameObject> attackableEnemies;
+    public float knockbackTimer = 0f;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -85,6 +87,11 @@ public class playerMove : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
+        if (knockbackTimer > 0)
+    {
+        knockbackTimer -= Time.deltaTime;
+        return; // Exit early so we don't override the physics engine!
+    }
         Vector2 moveInput = Vector2.zero;
         if (Keyboard.current.wKey.isPressed || Keyboard.current.upArrowKey.isPressed) {Jump();}
         //if (Keyboard.current.sKey.isPressed || Keyboard.current.downArrowKey.isPressed) {moveInput.y = -1f;}
@@ -119,7 +126,7 @@ public class playerMove : MonoBehaviour
         {
             if (contact.normal.y > 0.7f)
             {
-                if (collision.gameObject.CompareTag("Ground"))
+                if (collision.gameObject.CompareTag("Ground")|| collision.gameObject.CompareTag("Enemy"))
                 {
                     isGrounded = true;
                 }
