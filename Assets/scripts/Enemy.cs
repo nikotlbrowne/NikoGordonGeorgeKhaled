@@ -101,6 +101,9 @@ public class Enemy : MonoBehaviour
     private void OnTriggerStay2D(Collider2D other)
     {
         Debug.Log("player in range");
+        if (other.isTrigger){
+            return;
+            }
         // 1. Check if the object we hit has the correct tag
         if (other.CompareTag("Player"))
         {   
@@ -122,7 +125,7 @@ public class Enemy : MonoBehaviour
                 targetPlayerController.knockbackTimer = 0.5f;
               
                 
-                targetPlayerController.health -= 1;
+                targetPlayerController.TakeDamage(1);
                 Debug.Log("hit");
 
                 
