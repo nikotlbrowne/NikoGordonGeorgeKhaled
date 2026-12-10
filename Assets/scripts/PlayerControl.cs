@@ -4,6 +4,8 @@ using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using System.Collections.Generic;
+using UnityEngine.SceneManagement;
+
 public class playerMove : MonoBehaviour
 {
     public float health = 3;
@@ -18,9 +20,14 @@ public class playerMove : MonoBehaviour
     private Animator anim;
     private List<GameObject> attackableEnemies;
     public float knockbackTimer = 0f;
+    public HealthBar healthbar;
+    private float damageCooldown = 0.5f;
+    private float lastDamageTime = -1f;
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
+        healthbar = GetComponent<HealthBar>();
         anim = transform.GetChild(0).gameObject.GetComponent<Animator>();
         rb = GetComponent<Rigidbody2D>();
         sr = transform.GetChild(0).gameObject.GetComponent<SpriteRenderer>();
@@ -73,6 +80,16 @@ public class playerMove : MonoBehaviour
         if (collision.gameObject.CompareTag("Enemy"))
         {
             Debug.Log("Enemy in range");
+            if (Time.time - lastDamageTime >= damageCooldown)
+            {
+                healthbar.TakeDamage(5);
+                lastDamageTime = Time.time;
+            }       
+            if(healthbar.currentHealth == 0)
+            {
+                SceneManager.LoadScene("Die");
+            }
+
             attackableEnemies.Add(collision.gameObject);
         }
     }
