@@ -149,9 +149,17 @@ public class playerMove : MonoBehaviour
             anim.SetBool("isPlaying", false);
         }
         rb.linearVelocity = new Vector2(moveInput.x * moveSpeed, rb.linearVelocity.y);
+        if (transform.position.y < -20f)
+        {
+            SceneManager.LoadScene("Die");
+        }
     }
     private void OnCollisionStay2D(Collision2D collision)
     {
+        if (collision.collider.isTrigger)
+        {
+            return;
+        }
         foreach (ContactPoint2D contact in collision.contacts)
         {
             if (contact.normal.y > 0.7f)
