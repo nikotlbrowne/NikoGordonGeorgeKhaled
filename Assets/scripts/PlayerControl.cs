@@ -25,6 +25,8 @@ public class playerMove : MonoBehaviour
     public float knockbackTimer = 0f;
     private float damageCooldown = 0.5f;
     private float lastDamageTime = -1f;
+    private bool isDashing = false;
+    private float dashTimer = 0.3f;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -54,6 +56,10 @@ public class playerMove : MonoBehaviour
     }
     public void TakeDamage(float damage)
     {
+        if (Time.time - lastDamageTime < damageCooldown)
+        {
+            return; // Ignore damage if within cooldown period
+        }
         float width = 1;
         float startingX = healthBarRect.localPosition.x;
         health -= damage;
@@ -61,7 +67,7 @@ public class playerMove : MonoBehaviour
 
         float healthPercentage = health / maxHealth;
         healthBarRect.localScale = new Vector3(width * healthPercentage, healthBarRect.localScale.y, healthBarRect.localScale.z);
-        
+        lastDamageTime = Time.time;
         if (health <= 0)
         {
             SceneManager.LoadScene("Die");
@@ -112,11 +118,32 @@ public class playerMove : MonoBehaviour
             attackableEnemies.Remove(collision.gameObject);
         }
     }
+    private void dash()
+    {
+        rb.AddForce(new Vector2(rb.linearVelocity.normalized.x, 0.1f) * 10f, ForceMode2D.Impulse);
+        rb.excludeLayers = LayerMask.GetMask("enemy");
+        isDashing = true;
+        dashTimer = 0.3f;
+    }
 
     // Update is called once per frame
     void Update()
     {
-                if (Keyboard.current.shiftKey.wasPressedThisFrame) {Attack();}
+        if (Keyboard.current.shiftKey.wasPressedThisFrame)
+        {
+            dash();
+        }
+        if (isDashing)
+        {
+            dashTimer -= Time.deltaTime;
+            if (dashTimer <= 0f) {
+                
+                isDashing = false;
+                rb.excludeLayers = LayerMask.GetMask("default");
+            }   
+            return; // Exit early so we don't override the physics engine!
+        }
+        if (Keyboard.current.spaceKey.wasPressedThisFrame) {Attack();}
         if (knockbackTimer > 0)
     {
         knockbackTimer -= Time.deltaTime;

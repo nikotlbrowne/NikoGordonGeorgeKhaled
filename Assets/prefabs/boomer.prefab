@@ -137,6 +137,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 267b0f6b219e68144b71acc15e5b5566, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::boomerscript
-  fireRate: 1
+  fireRate: 2
   angleChange: 20
   bulletPrefab: {fileID: 1168042389873487166, guid: f5bda34bc1faec74999fce4e06dec640, type: 3}

@@ -10,7 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 7820236043573121718}
   - component: {fileID: 7864756009430289939}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: EnemyRenderer
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -105,7 +105,7 @@ GameObject:
   - component: {fileID: 1128250208250680667}
   - component: {fileID: 3729754001683529439}
   - component: {fileID: 3470510207493169793}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Enemy
   m_TagString: Enemy
   m_Icon: {fileID: 0}
