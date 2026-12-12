@@ -24,7 +24,7 @@ public class boomerscript : MonoBehaviour
         {
             Debug.Log("Boomer firing bullets");
             nextFireTime = Time.time + fireRate;
-            for (float i = angleChange; i <= angleChange + 359; i += 11.25f)
+            for (float i = angleChange; i <= angleChange + 359; i += 22.5f)
             {
                 GameObject bullet1 = Instantiate(bulletPrefab, transform.position, Quaternion.identity);
                 bullet1.transform.Rotate(0f, 0f, i);

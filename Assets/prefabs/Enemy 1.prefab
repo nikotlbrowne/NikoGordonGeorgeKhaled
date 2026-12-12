@@ -170,6 +170,7 @@ MonoBehaviour:
   health: 5
   dieNextFrame: 0
   damageCooldown: 1
+  bulletPrefab: {fileID: 0}
   knockbackForce: 16
   upwardModifier: 0.25
 --- !u!1 &5834102970880168901
@@ -182,6 +183,7 @@ GameObject:
   m_Component:
   - component: {fileID: 8382891505535752933}
   - component: {fileID: 947393190121711692}
+  - component: {fileID: 2648322460822488481}
   m_Layer: 6
   m_Name: EnemyRenderer
   m_TagString: Untagged
@@ -264,3 +266,25 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
   m_BlendShapeWeights: []
+--- !u!95 &2648322460822488481
+Animator:
+  serializedVersion: 7
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5834102970880168901}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: e6c3c8ea66daea349a7666d788c1abb9, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_AnimatePhysics: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0

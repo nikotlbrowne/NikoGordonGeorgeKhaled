@@ -26,7 +26,7 @@ public class playerMove : MonoBehaviour
     private float damageCooldown = 0.5f;
     private float lastDamageTime = -1f;
     private bool isDashing = false;
-    private float dashTimer = 0.3f;
+    private float dashTimer = 0.6f;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -95,7 +95,15 @@ public class playerMove : MonoBehaviour
             if (enemy != null)
             {
                 
-                enemy.GetComponent<Enemy>().TakeDamage(1);
+                if (enemy.TryGetComponent<Enemy>(out Enemy component))
+                {
+                    component.TakeDamage(1);
+                }
+                if (enemy.TryGetComponent<Enemy2>(out Enemy2 component2))
+                {
+                    component2.TakeDamage(1);
+                }
+                
             }
         }
         
@@ -120,10 +128,10 @@ public class playerMove : MonoBehaviour
     }
     private void dash()
     {
-        rb.AddForce(new Vector2(rb.linearVelocity.normalized.x, 0.1f) * 10f, ForceMode2D.Impulse);
+        rb.AddForce(new Vector2(rb.linearVelocity.normalized.x, 0.1f) * 18f, ForceMode2D.Impulse);
         rb.excludeLayers = LayerMask.GetMask("enemy");
         isDashing = true;
-        dashTimer = 0.3f;
+        dashTimer = 0.6f;
     }
 
     // Update is called once per frame
@@ -181,6 +189,14 @@ public class playerMove : MonoBehaviour
             SceneManager.LoadScene("Die");
         }
     }
+    private void OnCollisionExit2D(Collision2D collision)
+    {
+        
+         if (collision.gameObject.CompareTag("Ground"))
+        {
+            isGrounded = false;
+        }
+    }
     private void OnCollisionStay2D(Collision2D collision)
     {
         if (collision.collider.isTrigger)
@@ -194,20 +210,6 @@ public class playerMove : MonoBehaviour
                 if (collision.gameObject.CompareTag("Ground")|| collision.gameObject.CompareTag("Enemy"))
                 {
                     isGrounded = true;
-                }
-                break;
-            }
-        }
-    }
-    private void OnCollisionExit2D(Collision2D collision)
-    {
-        foreach (ContactPoint2D contact in collision.contacts)
-        {
-            if (contact.normal.y > 0.7f)
-            {
-                if (collision.gameObject.CompareTag("Ground"))
-                {
-                    isGrounded = false;
                 }
                 break;
             }

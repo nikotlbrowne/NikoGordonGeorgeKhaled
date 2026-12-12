@@ -23,7 +23,7 @@ public class Bullet : MonoBehaviour
     void FixedUpdate()
     {
         transform.GetChild(0).Rotate(transform.forward * spinSpeed * Time.fixedDeltaTime);
-        transform.Translate(transform.right * speed * Time.fixedDeltaTime);
+        transform.Translate(Vector2.right * speed * Time.fixedDeltaTime);
     }
     void OnTriggerEnter2D(Collider2D collision)
     {

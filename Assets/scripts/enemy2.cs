@@ -11,9 +11,12 @@ public class Enemy2 : MonoBehaviour
     private BoxCollider2D bc1;
     private BoxCollider2D bc2;
     private Transform pt;
+    private Animator anim;
     private float nextAttackTime = 0f;
     public float damageCooldown = 1f;
-    private Vector2 knockbackDir = Vector2.zero;
+    public GameObject bulletPrefab;
+    private bool attackflip = false;
+
     [SerializeField] private float knockbackForce = 1f;
     [SerializeField] private float upwardModifier = 2f;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
@@ -24,6 +27,7 @@ public class Enemy2 : MonoBehaviour
         sr = transform.GetChild(0).gameObject.GetComponent<SpriteRenderer>();
         player = GameObject.FindGameObjectWithTag("Player");
         pt = player.transform;
+        anim = transform.GetChild(0).gameObject.GetComponent<Animator>();
         foreach (BoxCollider2D boxCollider2D in bc)
         {
             if (boxCollider2D.isTrigger == false)
@@ -61,7 +65,33 @@ public class Enemy2 : MonoBehaviour
         } else{
             //anim.SetBool("isPlaying", false);
         }
-    }
+        if (Time.time >= nextAttackTime - 0.65f)
+        {
+            anim.SetTrigger("attack");
+        }
+        if (Time.time >= nextAttackTime)
+            {
+            // 2. Look for the health or damage component on that target
+            // 1. Get the direction the attacker is facing
+
+            // 2. Optional: Zero out the Y axis so they fly flat, then add a controlled lift
+            GameObject bullet1 = Instantiate(bulletPrefab, transform.position, Quaternion.identity);
+            if (attackflip){
+                bullet1.transform.Rotate(0f, 0f, 180);
+            }
+            bullet1.GetComponent<Bullet>().speed = 12;
+
+
+            // 3. Apply the force
+            nextAttackTime = Time.time + damageCooldown;
+            }
+            if (transform.position.y < -20f)
+            {
+            Destroy(gameObject);
+            }
+            }
+            
+
     private void FixedUpdate()
     {
         Vector2 distCheck = (Vector2)pt.position - (Vector2)transform.position;
@@ -69,17 +99,17 @@ public class Enemy2 : MonoBehaviour
         {
             if (distCheck.x < 0)
             {
-                transform.position = new Vector2(transform.position.x + -0.1f, transform.position.y);
+                rb.linearVelocity = new Vector2(-3f, rb.linearVelocity.y);
                 sr.flipX = false; 
                 bc2.offset = new Vector2(-1f, 0f);
-                knockbackDir = new Vector2(-1f, 0f);
+                attackflip = true;
             }
             else if (distCheck.x > 0)
             {
-                transform.position = new Vector2(transform.position.x + 0.1f, transform.position.y);
+                rb.linearVelocity = new Vector2(3f, rb.linearVelocity.y);
                 sr.flipX = true; 
                 bc2.offset = new Vector2(1f, 0f);
-                knockbackDir = new Vector2(1f, 0f);
+                attackflip = false;
             }
             
         }
@@ -98,16 +128,16 @@ public class Enemy2 : MonoBehaviour
         Debug.Log("Enemy died!");
         gameObject.SetActive(false);
     }
+    /*
     private void OnTriggerStay2D(Collider2D other)
     {
-        Debug.Log("player in range");
         if (other.isTrigger){
             return;
             }
         // 1. Check if the object we hit has the correct tag
         if (other.CompareTag("Player"))
         {   
-             if (Time.time >= nextAttackTime)
+            if (Time.time >= nextAttackTime)
             {
             // 2. Look for the health or damage component on that target
             if (other.gameObject.TryGetComponent<Rigidbody2D>(out Rigidbody2D targetRb))
@@ -132,6 +162,8 @@ public class Enemy2 : MonoBehaviour
                 nextAttackTime = Time.time + damageCooldown;
             }
             }
+            
         }
     }
+    */
 }

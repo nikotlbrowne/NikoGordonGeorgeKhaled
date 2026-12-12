@@ -81,7 +81,10 @@ public class Enemy : MonoBehaviour
                 bc2.offset = new Vector2(1f, 0f);
                 knockbackDir = new Vector2(1f, 0f);
             }
-            
+            if (transform.position.y < -20f)
+            {
+            Destroy(gameObject);
+            }
         }
     }
     public void TakeDamage(int damage)
