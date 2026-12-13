@@ -5,6 +5,7 @@ using UnityEngine;
 using UnityEngine.InputSystem;
 using System.Collections.Generic;
 using UnityEngine.SceneManagement;
+using UnityEngine.InputSystem.LowLevel;
 
 public class playerMove : MonoBehaviour
 {
@@ -151,7 +152,12 @@ public class playerMove : MonoBehaviour
             }   
             return; // Exit early so we don't override the physics engine!
         }
-        if (Keyboard.current.spaceKey.wasPressedThisFrame) {Attack();}
+        if (Keyboard.current.spaceKey.wasPressedThisFrame) {Jump();}
+        if (Mouse.current.leftButton.wasPressedThisFrame)
+        {
+            Attack();
+        }
+
         if (knockbackTimer > 0)
     {
         knockbackTimer -= Time.deltaTime;
