@@ -99,7 +99,7 @@ public class Enemy : MonoBehaviour
     private void Die()
     {
         Debug.Log("Enemy died!");
-        gameObject.SetActive(false);
+        Destroy(gameObject);
     }
     private void OnTriggerStay2D(Collider2D other)
     {
